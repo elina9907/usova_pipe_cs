@@ -1,0 +1,171 @@
+Program started
+Choose one: 1
+Enter the pipe name: чывапсмпр рео 
+Enter the length of the pipe (km): 61653.000000
+Enter the pipe diameter (mm): 65
+Pipe added, id=1
+Choose one: 6
+Enter the id to delete: 1
+Object deleted, id=1
+Choose one: 1
+Enter the pipe name: дорилои 
+Enter the length of the pipe (km): 616.000000
+Enter the pipe diameter (mm): 63
+Pipe added, id=2
+Choose one: 1
+Enter the pipe name: 516
+Enter the length of the pipe (km): 61.000000
+Enter the pipe diameter (mm): 63
+Pipe added, id=3
+Choose one: 6
+Enter the id to delete: 2
+Object deleted, id=2
+Choose one: 9
+Invalid input: Filter: 1 - by name, 2 - by percent of unused shops: 
+Invalid input: Filter: 1 - by name, 2 - by percent of unused shops: 
+Filter: 1 - by name, 2 - by percent of unused shops: 1
+Enter the name (or a part of it): 516
+CS found: 0
+Choose one: 10
+Filter: 1 - by name, 2 - by repair status, 3 - all pipes: 3
+1 - edit all found, 2 - choose which ones to edit: 1
+Enter 1 - send to repair, 0 - remove from repair, 2 - delete: 0
+Batch: pipe changed, id=3
+Choose one: 12
+Enter the file name to load: оци
+Load error: оци
+Program started
+Choose one: 1
+Enter the pipe name: привет 
+Enter the length of the pipe (km): 456.000000
+Enter the pipe diameter (mm): 64
+Pipe added, id=1
+Choose one: 2
+Enter the CS name: как дела 
+Enter the number of shops: 654
+Enter the number of shops in operation: 65
+Enter the station class: 6
+CS added, id=2
+Choose one: 1
+Enter the pipe name: что делаешь 
+Enter the length of the pipe (km): 45.000000
+Enter the pipe diameter (mm): 6
+Pipe added, id=3
+Choose one: 10
+Filter: 1 - by name, 2 - by repair status, 3 - all pipes: 3
+Batch edit: pipes found: 2
+Invalid input: 1 - edit all found, 2 - choose which ones to edit: 
+1 - edit all found, 2 - choose which ones to edit: 2
+Enter an id to select (0 - finish): 3
+Invalid input: Enter an id to select (0 - finish): 
+Enter an id to select (0 - finish): 3
+Enter an id to select (0 - finish): 0
+Enter 1 - send to repair, 0 - remove from repair, 2 - delete: 2
+Batch: pipe deleted, id=3
+Choose one: 8
+Filter: 1 - by name, 2 - by repair status, 3 - all pipes: 1
+Enter the name (or a part of it): привет 
+Pipes found: 1
+Choose one: 11
+Enter the file name to save: при
+Saved to при
+Choose one: 12
+Enter the file name to load: при
+Loaded from при
+Choose one: 3
+View all objects: pipes=1, CS=1
+Program started
+Program started
+Choose one: 1
+Enter the pipe name: 54
+Enter the length of the pipe (km): 654.000000
+Enter the pipe diameter (mm): 6
+Pipe added, id=1
+Choose one: 1
+Enter the pipe name: 6468
+Enter the length of the pipe (km): 6.000000
+Enter the pipe diameter (mm): 6
+Pipe added, id=2
+Choose one: 1
+Enter the pipe name: 64
+Enter the length of the pipe (km): 6.000000
+Enter the pipe diameter (mm): 4
+Pipe added, id=3
+Choose one: 2
+Enter the CS name: 64886
+Enter the number of shops: 654
+Invalid input: Enter the number of shops in operation: 
+Enter the number of shops in operation: 6
+Enter the station class: 2
+CS added, id=4
+Choose one: 2
+Enter the CS name: 546
+Enter the number of shops: 654
+Enter the number of shops in operation: 6
+Enter the station class: 6
+CS added, id=5
+Choose one: 8
+Invalid input: Filter: 1 - by name, 2 - by repair status, 3 - all pipes: 
+Filter: 1 - by name, 2 - by repair status, 3 - all pipes: 1
+Enter the name (or a part of it): 54
+Pipes found: 1
+Choose one: 10
+Filter: 1 - by name, 2 - by repair status, 3 - all pipes: 2
+Enter 1 - under repair, 0 - in operation: 1
+Batch edit: pipes found: 0
+Choose one: 10
+Filter: 1 - by name, 2 - by repair status, 3 - all pipes: 2
+Enter 1 - under repair, 0 - in operation: 0
+Batch edit: pipes found: 3
+1 - edit all found, 2 - choose which ones to edit: 1
+Enter 1 - send to repair, 0 - remove from repair, 2 - delete: 1
+Batch: pipe changed, id=1
+Batch: pipe changed, id=2
+Batch: pipe changed, id=3
+Choose one: 8
+Filter: 1 - by name, 2 - by repair status, 3 - all pipes: 3
+Pipes found: 3
+Program started
+Choose one: 1
+Enter the pipe name: рлм оьт 
+Enter the length of the pipe (km): 564.000000
+Enter the pipe diameter (mm): 54
+Pipe added, id=1
+Choose one: 1
+Enter the pipe name: 5
+Invalid input: Enter the length of the pipe (km): 
+Enter the length of the pipe (km): 6351.000000
+Enter the pipe diameter (mm): 63
+Pipe added, id=2
+Choose one: 10
+Filter: 1 - by name, 2 - by repair status, 3 - all pipes: 2
+Enter 1 - under repair, 0 - in operation: 1
+Batch edit: pipes found: 0
+Choose one: 10
+Filter: 1 - by name, 2 - by repair status, 3 - all pipes: 3
+Batch edit: pipes found: 2
+1 - edit all found, 2 - choose which ones to edit: 2
+Enter an id to select (0 - finish): 0
+Batch edit: nothing selected
+Choose one: 3
+View all objects: pipes=2, CS=0
+Choose one: 2
+Enter the CS name: 648
+Enter the number of shops: 6
+Invalid input: Enter the number of shops in operation: 
+Enter the number of shops in operation: 6
+Enter the station class: 6
+CS added, id=3
+Choose one: 3
+View all objects: pipes=2, CS=1
+Choose one: 11
+Enter the file name to save: приветэ
+Saved to приветэ
+Choose one: 12
+Enter the file name to load: приветэ
+Loaded from приветэ
+Choose one: 9
+Filter: 1 - by name, 2 - by percent of unused shops: 2
+Min percent of unused shops (0-100): 54
+Max percent of unused shops (54-100): 65
+CS found: 0
