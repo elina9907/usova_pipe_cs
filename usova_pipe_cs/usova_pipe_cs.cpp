@@ -8,8 +8,9 @@
 #include "CS.h"
 #include "utils.h"
 using namespace std;
-
-int nextId = 1;   
+//!! нужно чтобы логирование выводилось в консоль тоже
+//написать весь код нужно по новому госту 
+int nextId = 1;   //!!не должна быть глобальной
 
 void addPipe(map<int, Pipe>& pipes) {
     Pipe pipe(nextId++);
@@ -40,13 +41,13 @@ void printAll(const map<int, Pipe>& pipes, const map<int, CS>& stations) {
     }
 }
 
-void editPipe(map<int, Pipe>& pipes) {
+void editPipe(map<int, Pipe>& pipes) {///!!должно быть anordered map
     int id = readInt("Enter the pipe id: ", 1, 1000000);
-    if (pipes.count(id) == 0) {
+    if (pipes.count(id) == 0) {//!!!странная функция которой 17 лет нужно делать по новому госту
         cout << "No pipe with this id" << endl << endl;
         return;
     }
-    pipes[id].edit();
+    pipes[id].edit();///!! почему здесь [] а не круглые 
     cout << endl;
 }
 
@@ -89,7 +90,7 @@ vector<int> filterPipes(const map<int, Pipe>& pipes) {
     if (choice == 1) {
         string part = readName("Enter the name (or a part of it): ");
         for (const auto& item : pipes) {
-            if (item.second.getName().find(part) != string::npos) {
+            if (item.second.getName().find(part) != string::npos) {//!!!
                 ids.push_back(item.first);
             }
         }
@@ -112,7 +113,7 @@ void searchPipes(const map<int, Pipe>& pipes) {
         cout << "Nothing found" << endl << endl;
     }
     for (int id : found) {
-        pipes.at(id).print();
+        pipes.at(id).print();//!почему здесь () а не квадратные 
     }
 }
 
@@ -156,7 +157,7 @@ vector<int> selectIds(const vector<int>& found) {
         if (id == 0) {
             break;
         }
-        if (find(found.begin(), found.end(), id) == found.end()) {
+        if (find(found.begin(), found.end(), id) == found.end()) {//!!!!не правильно нужно через template
             cout << "This id is not among the found pipes" << endl;
         }
         else if (find(chosen.begin(), chosen.end(), id) == chosen.end()) {

@@ -12,7 +12,7 @@ private:
 
 public:
     Pipe();
-    Pipe(int newId);
+    Pipe(int newId);//!!тоже самое для чего это.Убрать
 
     void read();
     void print() const;

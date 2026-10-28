@@ -12,10 +12,10 @@ private:
 
 public:
     CS();
-    CS(int newId);
+    CS(int newId);//!!!для чего нам эта переменная, если пользователь не вводит Id сам
 
     void read();
-    void print() const;
+    void print() const;//!!перегрузка компонентов, не правильно 
     void edit();
     double unusedPercent() const;
 
