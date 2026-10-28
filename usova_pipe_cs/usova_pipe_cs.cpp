@@ -40,7 +40,6 @@ void printAll(const map<int, Pipe>& pipes, const map<int, CS>& stations) {
     }
 }
 
-
 void editPipe(map<int, Pipe>& pipes) {
     int id = readInt("Enter the pipe id: ", 1, 1000000);
     if (pipes.count(id) == 0) {
@@ -179,7 +178,13 @@ void batchEditPipes(map<int, Pipe>& pipes) {
     }
 
     int mode = readInt("1 - edit all found, 2 - choose which ones to edit: ", 1, 2);
-    vector<int> ids = (mode == 1) ? found : selectIds(found);
+    vector<int> ids;
+    if (mode == 1) {
+        ids = found;
+    }
+    else {
+        ids = selectIds(found);
+    }
     if (ids.empty()) {
         cout << "Nothing selected" << endl << endl;
         return;
@@ -231,26 +236,26 @@ void load(map<int, Pipe>& pipes, map<int, CS>& stations) {
 
     map<int, Pipe> newPipes;
     map<int, CS> newStations;
-    bool ok = true;
+    bool nomistake = true;
     int count = 0;
 
     in >> count;
     in.ignore(1000, '\n');
-    for (int i = 0; ok && i < count; i++) {
+    for (int i = 0; nomistake && i < count; i++) {
         Pipe pipe;
-        ok = pipe.load(in) && newPipes.count(pipe.getId()) == 0;
+        nomistake = pipe.load(in) && newPipes.count(pipe.getId()) == 0;
         newPipes[pipe.getId()] = pipe;
     }
 
     in >> count;
     in.ignore(1000, '\n');
-    for (int i = 0; ok && i < count; i++) {
+    for (int i = 0; nomistake && i < count; i++) {
         CS cs;
-        ok = cs.load(in) && newStations.count(cs.getId()) == 0 && newPipes.count(cs.getId()) == 0;
+        nomistake = cs.load(in) && newStations.count(cs.getId()) == 0 && newPipes.count(cs.getId()) == 0;
         newStations[cs.getId()] = cs;
     }
 
-    if (!ok || in.fail()) {
+    if (!nomistake || in.fail()) {
         cout << "The data was not loaded (wrong file)" << endl << endl;
         logAction("Load error: wrong file " + fileName);
         return;
@@ -261,10 +266,10 @@ void load(map<int, Pipe>& pipes, map<int, CS>& stations) {
 
     nextId = 1;
     if (!pipes.empty()) {
-        nextId = max(nextId, pipes.rbegin()->first + 1);
+        nextId = max(nextId, (*pipes.rbegin()).first + 1);
     }
     if (!stations.empty()) {
-        nextId = max(nextId, stations.rbegin()->first + 1);
+        nextId = max(nextId, (*stations.rbegin()).first + 1);
     }
     cout << "Loaded" << endl << endl;
     logAction("Loaded from " + fileName);
