@@ -1,4 +1,5 @@
 #pragma once
+#include <fstream>
 #include <iostream>
 #include <string>
 
@@ -12,17 +13,15 @@ private:
 
 public:
     Pipe();
-    Pipe(int newId);//!!тоже самое для чего это.Убрать
-
     void read();
-    void print() const;
     void edit();
 
     int getId() const;
-    const std::string& getName() const;
+    bool nameContains(const std::string& part) const;
     bool isRemont() const;
     void setRemont(bool value);
 
-    void save(std::ostream& out) const;
-    bool load(std::istream& in);
+    friend std::ostream& operator<<(std::ostream& out, const Pipe& pipe);
+    friend std::ofstream& operator<<(std::ofstream& out, const Pipe& pipe);
+    friend std::ifstream& operator>>(std::ifstream& in, Pipe& pipe);
 };

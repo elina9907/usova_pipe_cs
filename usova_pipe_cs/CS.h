@@ -1,4 +1,5 @@
 #pragma once
+#include <fstream>
 #include <iostream>
 #include <string>
 
@@ -12,16 +13,14 @@ private:
 
 public:
     CS();
-    CS(int newId);//!!!для чего нам эта переменная, если пользователь не вводит Id сам
-
     void read();
-    void print() const;//!!перегрузка компонентов, не правильно 
     void edit();
     double unusedPercent() const;
 
     int getId() const;
-    const std::string& getName() const;
+    bool nameContains(const std::string& part) const;
 
-    void save(std::ostream& out) const;
-    bool load(std::istream& in);
+    friend std::ostream& operator<<(std::ostream& out, const CS& cs);
+    friend std::ofstream& operator<<(std::ofstream& out, const CS& cs);
+    friend std::ifstream& operator>>(std::ifstream& in, CS& cs);
 };
