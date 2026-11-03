@@ -3,19 +3,21 @@
 
 using namespace std;
 
-
 Pipe::Pipe() : id(getNextId()), len(0), diametr(0), remont(false) {
 }
 
 void Pipe::read() {
-    name = readName("Enter the pipe name: ");
+    name = readLine("Enter the pipe name: ");
     len = readDouble("Enter the length of the pipe (km): ");
     diametr = readInt("Enter the pipe diameter (mm): ", 1, 1000000);
     remont = false;
 }
 
 void Pipe::edit() {
-    remont = readInt("Enter 1 - send to repair, 0 - remove from repair: ", 0, 1) == 1;
+    remont = readInt(
+        "Enter 1 - send to repair, 0 - remove from repair: ",
+        0, 1
+    ) == 1;
 }
 
 int Pipe::getId() const {
@@ -40,12 +42,20 @@ ostream& operator<<(ostream& out, const Pipe& pipe) {
     out << "Name: " << pipe.name << endl;
     out << "Length (km): " << pipe.len << endl;
     out << "Diameter (mm): " << pipe.diametr << endl;
-    out << "Status: " << (pipe.remont ? "under repair" : "in operation") << endl << endl;
+    out << "Status: "
+        << (pipe.remont ? "under repair" : "in operation")
+        << endl << endl;
+
     return out;
 }
 
 ofstream& operator<<(ofstream& out, const Pipe& pipe) {
-    out << pipe.id << endl << pipe.name << endl << pipe.len << endl << pipe.diametr << endl << pipe.remont << endl;
+    out << pipe.id << endl
+        << pipe.name << endl
+        << pipe.len << endl
+        << pipe.diametr << endl
+        << pipe.remont << endl;
+
     return out;
 }
 
@@ -54,8 +64,11 @@ ifstream& operator>>(ifstream& in, Pipe& pipe) {
     in.ignore(1000, '\n');
     getline(in >> ws, pipe.name);
     in >> pipe.len >> pipe.diametr >> pipe.remont;
-    if (in.fail() || pipe.id <= 0 || pipe.name.empty() || pipe.len <= 0 || pipe.diametr <= 0) {
+
+    if (in.fail() || pipe.id <= 0 || pipe.name.empty() ||
+        pipe.len <= 0 || pipe.diametr <= 0) {
         in.setstate(ios::failbit);
     }
+
     return in;
 }

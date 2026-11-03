@@ -25,13 +25,14 @@ void editItem(unordered_map<int, T>& items) {
         cout << "No object with this id" << endl << endl;
         return;
     }
-    it->second.edit();
+    (*it).second.edit();
     cout << endl;
 }
 
 template <typename T>
 void deleteItem(unordered_map<int, T>& items) {
     int id = readInt("Enter the id to delete: ", 1, 1000000);
+
     if (items.erase(id) > 0) {
         cout << "Deleted" << endl << endl;
     }
@@ -56,6 +57,7 @@ void printFound(const unordered_map<int, T>& items, const set<int>& found) {
         cout << items.at(id);
     }
 }
+
 template <typename T, typename Pred>
 set<int> findByFilter(const unordered_map<int, T>& items, Pred pred) {
     set<int> result;
@@ -74,7 +76,6 @@ void saveItems(ofstream& out, const unordered_map<int, T>& items) {
         out << item.second;
     }
 }
-
 template <typename T>
 bool loadItems(ifstream& in, unordered_map<int, T>& items) {
     int count = 0;
@@ -86,15 +87,14 @@ bool loadItems(ifstream& in, unordered_map<int, T>& items) {
     items.clear();
     for (int i = 0; i < count; i++) {
         T item;
-        if (!(in >> item) || items.count(item.getId()) > 0) {
+        if (!(in >> item) || items.contains(item.getId()) > 0) {
             return false;
         }
         items.emplace(item.getId(), item);
     }
     return true;
 }
-
-void resetNextId(const unordered_map<int, Pipe>& pipes, const unordered_map<int, CS>& stations) {
+void resetNextId(const unordered_map<int, Pipe>& pipes,const unordered_map<int, CS>& stations) {
     int maxId = 0;
     for (const auto& item : pipes) {
         if (item.first > maxId) {
@@ -108,80 +108,41 @@ void resetNextId(const unordered_map<int, Pipe>& pipes, const unordered_map<int,
     }
     setNextId(maxId + 1);
 }
-
-
-void addPipe(unordered_map<int, Pipe>& pipes) {
-    addItem(pipes);
-}
-
-void addCS(unordered_map<int, CS>& stations) {
-    addItem(stations);
-}
-
-void printAll(const unordered_map<int, Pipe>& pipes, const unordered_map<int, CS>& stations) {
+void printAll(const unordered_map<int, Pipe>& pipes,const unordered_map<int, CS>& stations) {
     if (pipes.empty() && stations.empty()) {
         cout << "There are no objects yet" << endl << endl;
     }
     printItems(pipes);
     printItems(stations);
 }
-
-void editPipe(unordered_map<int, Pipe>& pipes) {
-    editItem(pipes);
-}
-
-void editCS(unordered_map<int, CS>& stations) {
-    editItem(stations);
-}
-
-void deletePipe(unordered_map<int, Pipe>& pipes) {
-    deleteItem(pipes);
-}
-
-void deleteCS(unordered_map<int, CS>& stations) {
-    deleteItem(stations);
-}
-
-
 set<int> filterPipes(const unordered_map<int, Pipe>& pipes) {
-    int choice = readInt("Filter: 1 - by name, 2 - by repair status: ", 1, 2);
-
+    int choice = readInt("Filter: 1 - by name, 2 - by repair status: ",1, 2);
     if (choice == 1) {
-        string part = readName("Enter the name (or a part of it): ");
+        string part = readLine("Enter the name (or a part of it): ");
         return findByFilter(pipes, [&](const Pipe& p) {
             return p.nameContains(part);
             });
     }
-    bool status = readInt("Enter 1 - under repair, 0 - in operation: ", 0, 1) == 1;
+    bool status = readInt("Enter 1 - under repair, 0 - in operation: ",0, 1) == 1;
     return findByFilter(pipes, [&](const Pipe& p) {
         return p.isRemont() == status;
         });
 }
-
 set<int> filterCS(const unordered_map<int, CS>& stations) {
-    int choice = readInt("Filter: 1 - by name, 2 - by percent of unused shops: ", 1, 2);
-
+    int choice = readInt("Filter: 1 - by name, 2 - by percent of unused shops: ",1, 2);
     if (choice == 1) {
-        string part = readName("Enter the name (or a part of it): ");
+        string part = readLine("Enter the name (or a part of it): ");
         return findByFilter(stations, [&](const CS& cs) {
             return cs.nameContains(part);
             });
     }
     int minP = readInt("Min percent of unused shops (0-100): ", 0, 100);
-    int maxP = readInt("Max percent of unused shops (" + to_string(minP) + "-100): ", minP, 100);
+    int maxP = readInt("Max percent of unused shops (" + to_string(minP) + "-100): ",minP, 100);
     return findByFilter(stations, [&](const CS& cs) {
-        return cs.unusedPercent() >= minP && cs.unusedPercent() <= maxP;
+        return cs.unusedPercent() >= minP &&
+            cs.unusedPercent() <= maxP;
         });
 }
-
-void searchPipes(const unordered_map<int, Pipe>& pipes) {
-    printFound(pipes, filterPipes(pipes));
-}
-
-void searchCS(const unordered_map<int, CS>& stations) {
-    printFound(stations, filterCS(stations));
-}
-
 
 set<int> selectIds(const set<int>& found) {
     set<int> chosen;
@@ -190,7 +151,7 @@ set<int> selectIds(const set<int>& found) {
         if (id == 0) {
             break;
         }
-        if (found.count(id) == 0) {
+        if (found.contains(id) == 0) {
             cout << "This id is not among the found pipes" << endl;
         }
         else {
@@ -200,22 +161,20 @@ set<int> selectIds(const set<int>& found) {
     return chosen;
 }
 
-void batchEditPipes(unordered_map<int, Pipe>& pipes) {
+void batchEditPipes(unordered_map<int, Pipe>& pipes) {//!!!
     set<int> found = filterPipes(pipes);
     if (found.empty()) {
         cout << "Nothing found" << endl << endl;
         return;
     }
     printFound(pipes, found);
-
-    int mode = readInt("1 - edit all found, 2 - choose which ones to edit: ", 1, 2);
+    int mode = readInt("1 - edit all found, 2 - choose which ones to edit: ",1, 2);
     set<int> ids = (mode == 1) ? found : selectIds(found);
     if (ids.empty()) {
         cout << "Nothing selected" << endl << endl;
         return;
     }
-
-    int action = readInt("Enter 1 - send to repair, 0 - remove from repair, 2 - delete: ", 0, 2);
+    int action = readInt("Enter 1 - send to repair, 0 - remove from repair, 2 - delete: ",0, 2);
     for (int id : ids) {
         if (action == 2) {
             pipes.erase(id);
@@ -227,9 +186,11 @@ void batchEditPipes(unordered_map<int, Pipe>& pipes) {
     cout << "Pipes processed: " << ids.size() << endl << endl;
 }
 
-
-void save(const unordered_map<int, Pipe>& pipes, const unordered_map<int, CS>& stations) {
-    string fileName = readName("Enter the file name to save: ");
+void save(
+    const unordered_map<int, Pipe>& pipes,
+    const unordered_map<int, CS>& stations
+) {
+    string fileName = readLine("Enter the file name to save: ");
     ofstream out(fileName);
     if (!out) {
         cout << "Error: could not write the file" << endl << endl;
@@ -239,28 +200,27 @@ void save(const unordered_map<int, Pipe>& pipes, const unordered_map<int, CS>& s
     saveItems(out, stations);
     cout << "Saved" << endl << endl;
 }
-
-void load(unordered_map<int, Pipe>& pipes, unordered_map<int, CS>& stations) {
-    string fileName = readName("Enter the file name to load: ");
+void load(
+    unordered_map<int, Pipe>& pipes,
+    unordered_map<int, CS>& stations
+) {
+    string fileName = readLine("Enter the file name to load: ");
     ifstream in(fileName);
     if (!in) {
         cout << "Error: could not open the file" << endl << endl;
         return;
     }
-
     unordered_map<int, Pipe> newPipes;
     unordered_map<int, CS> newStations;
     if (!loadItems(in, newPipes) || !loadItems(in, newStations)) {
         cout << "The data was not loaded (wrong file)" << endl << endl;
         return;
     }
-
     pipes = newPipes;
     stations = newStations;
     resetNextId(pipes, stations);
     cout << "Loaded" << endl << endl;
 }
-
 
 void printMenu() {
     cout << "Menu" << endl;
@@ -288,41 +248,53 @@ int main() {
 
         switch (readInt("Choose one: ", 0, 12)) {
         case 1:
-            addPipe(pipes);
+            addItem(pipes);
             break;
+
         case 2:
-            addCS(stations);
+            addItem(stations);
             break;
+
         case 3:
             printAll(pipes, stations);
             break;
+
         case 4:
-            editPipe(pipes);
+            editItem(pipes);
             break;
+
         case 5:
-            editCS(stations);
+            editItem(stations);
             break;
+
         case 6:
-            deletePipe(pipes);
+            deleteItem(pipes);
             break;
+
         case 7:
-            deleteCS(stations);
+            deleteItem(stations);
             break;
+
         case 8:
-            searchPipes(pipes);
+            printFound(stations, filterCS(stations));
             break;
+
         case 9:
-            searchCS(stations);
+            printFound(stations, filterCS(stations));
             break;
+
         case 10:
             batchEditPipes(pipes);
             break;
+
         case 11:
             save(pipes, stations);
             break;
+
         case 12:
             load(pipes, stations);
             break;
+
         case 0:
             return 0;
         }

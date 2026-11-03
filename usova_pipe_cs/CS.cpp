@@ -3,19 +3,28 @@
 
 using namespace std;
 
-CS::CS() : id(getNextId()), shopcount(0), workShopcount(0), stationClass(0) {
+CS::CS() : id(getNextId()), shopcount(0),
+workShopcount(0), stationClass(0) {
 }
 
 void CS::read() {
-    name = readName("Enter the CS name: ");
+    name = readLine("Enter the CS name: ");
     shopcount = readInt("Enter the number of shops: ", 1, 1000000);
-    workShopcount = readInt("Enter the number of shops in operation: ", 0, shopcount);
+    workShopcount = readInt(
+        "Enter the number of shops in operation: ",
+        0, shopcount
+    );
     stationClass = readInt("Enter the station class: ", 1, 1000000);
 }
 
 void CS::edit() {
-    cout << "Shops in operation: " << workShopcount << " of " << shopcount << endl;
-    int choice = readInt("Enter 1 - start a shop, 0 - stop a shop: ", 0, 1);
+    cout << "Shops in operation: "
+        << workShopcount << " of " << shopcount << endl;
+
+    int choice = readInt(
+        "Enter 1 - start a shop, 0 - stop a shop: ",
+        0, 1
+    );
 
     if (choice == 1 && workShopcount < shopcount) {
         workShopcount++;
@@ -40,8 +49,6 @@ bool CS::nameContains(const string& part) const {
     return name.find(part) != string::npos;
 }
 
-
-
 ostream& operator<<(ostream& out, const CS& cs) {
     out << "CS" << endl;
     out << "Id: " << cs.id << endl;
@@ -50,12 +57,17 @@ ostream& operator<<(ostream& out, const CS& cs) {
     out << "Shops in operation: " << cs.workShopcount << endl;
     out << "Unused shops: " << cs.unusedPercent() << "%" << endl;
     out << "Station class: " << cs.stationClass << endl << endl;
+
     return out;
 }
 
 ofstream& operator<<(ofstream& out, const CS& cs) {
-    out << cs.id << endl << cs.name << endl << cs.shopcount << endl
-        << cs.workShopcount << endl << cs.stationClass << endl;
+    out << cs.id << endl
+        << cs.name << endl
+        << cs.shopcount << endl
+        << cs.workShopcount << endl
+        << cs.stationClass << endl;
+
     return out;
 }
 
@@ -64,8 +76,12 @@ ifstream& operator>>(ifstream& in, CS& cs) {
     in.ignore(1000, '\n');
     getline(in, cs.name);
     in >> cs.shopcount >> cs.workShopcount >> cs.stationClass;
-    if (in.fail() || cs.id <= 0 || cs.name.empty() || cs.shopcount <= 0 || cs.workShopcount < 0 || cs.workShopcount > cs.shopcount || cs.stationClass <= 0) {
+
+    if (in.fail() || cs.id <= 0 || cs.name.empty() ||
+        cs.shopcount <= 0 || cs.workShopcount < 0 ||
+        cs.workShopcount > cs.shopcount || cs.stationClass <= 0) {
         in.setstate(ios::failbit);
     }
+
     return in;
 }
