@@ -10,22 +10,13 @@ workShopcount(0), stationClass(0) {
 void CS::read() {
     name = readLine("Enter the CS name: ");
     shopcount = readInt("Enter the number of shops: ", 1, 1000000);
-    workShopcount = readInt(
-        "Enter the number of shops in operation: ",
-        0, shopcount
-    );
+    workShopcount = readInt("Enter the number of shops in operation: ",0, shopcount);
     stationClass = readInt("Enter the station class: ", 1, 1000000);
 }
 
 void CS::edit() {
-    cout << "Shops in operation: "
-        << workShopcount << " of " << shopcount << endl;
-
-    int choice = readInt(
-        "Enter 1 - start a shop, 0 - stop a shop: ",
-        0, 1
-    );
-
+    cout << "Shops in operation: "<< workShopcount << " of " << shopcount << endl;
+    int choice = readInt("Enter 1 - start a shop, 0 - stop a shop: ", 0, 1);
     if (choice == 1 && workShopcount < shopcount) {
         workShopcount++;
     }
