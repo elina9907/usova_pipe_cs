@@ -1,5 +1,4 @@
 #include "utils.h"
-#include <cstdio>
 #include <cstdlib>
 #include <fstream>
 #include <io.h>
@@ -32,9 +31,7 @@ string readLine(const string& text) {
     while (true) {
         string line;
         cout << text;
-        if (!getline(cin, line)) {
-            exit(0);
-        }
+        getline(cin >> ws, line);
        if (inputRedirected) {
             cout << line << endl;   
         }
@@ -53,7 +50,7 @@ int readInt(const string& text, int minValue, int maxValue) {
         istringstream in(readLine(text));
         int value;
 
-        if (in >> value && (in >> ws).eof() &&
+        if (in >> value && (in >> ws).eof() &&//почему считаю цифры через readline и для чего проверка
             value >= minValue && value <= maxValue) {
             return value;
         }

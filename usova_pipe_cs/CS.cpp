@@ -58,7 +58,6 @@ ofstream& operator<<(ofstream& out, const CS& cs) {
         << cs.shopcount << endl
         << cs.workShopcount << endl
         << cs.stationClass << endl;
-
     return out;
 }
 
@@ -67,7 +66,6 @@ ifstream& operator>>(ifstream& in, CS& cs) {
     in.ignore(1000, '\n');
     getline(in, cs.name);
     in >> cs.shopcount >> cs.workShopcount >> cs.stationClass;
-
     if (in.fail() || cs.id <= 0 || cs.name.empty() ||
         cs.shopcount <= 0 || cs.workShopcount < 0 ||
         cs.workShopcount > cs.shopcount || cs.stationClass <= 0) {

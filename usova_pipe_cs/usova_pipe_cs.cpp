@@ -3,6 +3,7 @@
 #include <set>
 #include <string>
 #include <unordered_map>
+#include <utility>
 #include "Pipe.h"
 #include "CS.h"
 #include "utils.h"
@@ -58,11 +59,33 @@ void printFound(const unordered_map<int, T>& items, const set<int>& found) {
     }
 }
 
-template <typename T, typename Pred>
-set<int> findByFilter(const unordered_map<int, T>& items, Pred pred) {
+// Тип функции-условия: принимает объект и параметр, возвращает подходит ли объект
+template <typename Item, typename P>
+using Filter = bool(*)(const Item& item, P param);
+
+bool checkPipeByName(const Pipe& p, string param) {
+    return p.nameContains(param);
+}
+
+bool checkPipeByRemont(const Pipe& p, bool param) {
+    return p.isRemont() == param;
+}
+
+bool checkCSByName(const CS& cs, string param) {
+    return cs.nameContains(param);
+}
+
+// param.first - минимум, param.second - максимум процента неиспользуемых цехов
+bool checkCSByUnused(const CS& cs, pair<int, int> param) {
+    return cs.unusedPercent() >= param.first &&
+        cs.unusedPercent() <= param.second;
+}
+
+template <typename Item, typename P>
+set<int> findByFilter(const unordered_map<int, Item>& items, Filter<Item, P> f, P param) {
     set<int> result;
     for (const auto& item : items) {
-        if (pred(item.second)) {
+        if (f(item.second, param)) {
             result.insert(item.first);
         }
     }
@@ -125,31 +148,21 @@ set<int> filterPipes(const unordered_map<int, Pipe>& pipes) {
     int choice = readInt("Filter: 1 - by name, 2 - by repair status: ", 1, 2);
     if (choice == 1) {
         string part = readLine("Enter the name (or a part of it): ");
-        return findByFilter(pipes, [&](const Pipe& p) {
-            return p.nameContains(part);
-            });
+        return findByFilter(pipes, checkPipeByName, part);
     }
     bool status = readInt("Enter 1 - under repair, 0 - in operation: ", 0, 1) == 1;
-    return findByFilter(pipes, [&](const Pipe& p) {
-        return p.isRemont() == status;
-        });
+    return findByFilter(pipes, checkPipeByRemont, status);
 }
 
 set<int> filterCS(const unordered_map<int, CS>& stations) {
     int choice = readInt("Filter: 1 - by name, 2 - by percent of unused shops: ", 1, 2);
     if (choice == 1) {
         string part = readLine("Enter the name (or a part of it): ");
-        return findByFilter(stations, [&](const CS& cs) {
-            return cs.nameContains(part);
-            });
+        return findByFilter(stations, checkCSByName, part);
     }
     int minP = readInt("Min percent of unused shops (0-100): ", 0, 100);
-    int maxP = readInt("Max percent of unused shops (" + to_string(minP) +
-        "-100): ", minP, 100);
-    return findByFilter(stations, [&](const CS& cs) {
-        return cs.unusedPercent() >= minP &&
-            cs.unusedPercent() <= maxP;
-        });
+    int maxP = readInt("Max percent of unused shops (" + to_string(minP) + "-100): ", minP, 100);
+    return findByFilter(stations, checkCSByUnused, make_pair(minP, maxP));
 }
 
 set<int> selectIds(const set<int>& found) {
