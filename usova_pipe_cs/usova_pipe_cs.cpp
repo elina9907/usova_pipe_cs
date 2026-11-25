@@ -58,24 +58,17 @@ void printFound(const unordered_map<int, T>& items, const set<int>& found) {
         cout << items.at(id);
     }
 }
-
-// Тип функции-условия: принимает объект и параметр, возвращает подходит ли объект
 template <typename Item, typename P>
 using Filter = bool(*)(const Item& item, P param);
-
 bool checkPipeByName(const Pipe& p, string param) {
     return p.nameContains(param);
 }
-
 bool checkPipeByRemont(const Pipe& p, bool param) {
     return p.isRemont() == param;
 }
-
 bool checkCSByName(const CS& cs, string param) {
     return cs.nameContains(param);
 }
-
-// param.first - минимум, param.second - максимум процента неиспользуемых цехов
 bool checkCSByUnused(const CS& cs, pair<int, int> param) {
     return cs.unusedPercent() >= param.first &&
         cs.unusedPercent() <= param.second;

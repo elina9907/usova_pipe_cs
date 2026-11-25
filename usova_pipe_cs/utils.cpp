@@ -32,12 +32,12 @@ string readLine(const string& text) {
         string line;
         cout << text;
         getline(cin >> ws, line);
-       if (inputRedirected) {
+        if (inputRedirected) {
             cout << line << endl;   
         }
-       logAction(line);
+        logAction(line);
 
-       if (line.find_first_not_of(" \t") != string::npos) {
+        if (line.find_first_not_of(" \t") != string::npos) {
             return line;
         }
 
@@ -49,12 +49,9 @@ int readInt(const string& text, int minValue, int maxValue) {
     while (true) {
         istringstream in(readLine(text));
         int value;
-
-        if (in >> value && (in >> ws).eof() &&//почему считаю цифры через readline и для чего проверка
-            value >= minValue && value <= maxValue) {
+        if (in >> value && (in >> ws).eof() && value >= minValue && value <= maxValue) {
             return value;
         }
-
         cout << "Error, enter a number from "
             << minValue << " to " << maxValue << endl;
     }

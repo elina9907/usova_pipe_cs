@@ -14,8 +14,7 @@ void Pipe::read() {
 }
 
 void Pipe::edit() {
-    remont = readInt(
-        "Enter 1 - send to repair, 0 - remove from repair: ",0, 1) == 1;
+    remont = readInt("Enter 1 - send to repair, 0 - remove from repair: ",0, 1) == 1;
 }
 
 int Pipe::getId() const {
