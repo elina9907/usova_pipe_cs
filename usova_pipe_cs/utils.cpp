@@ -14,7 +14,7 @@ void logAction(const string& text) {
     logfile << text << endl;
 }
 
-static int& nextId() {
+int& nextId() {
     static int value = 1;
     return value;
 }

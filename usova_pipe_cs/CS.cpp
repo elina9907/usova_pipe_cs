@@ -63,11 +63,22 @@ istream& operator>>(istream& in, CS& cs) {
 }
 
 ifstream& operator>>(ifstream& in, CS& cs) {
-        in >> cs.id;
-        in.ignore(1000, '\n');
-        getline(in >> ws, cs.name);
-        in >> cs.shopcount >> cs.workShopcount >> cs.stationClass;
-        if (in.fail() || cs.id <= 0 || cs.name.empty() || cs.shopcount <= 0 || cs.workShopcount < 0 || cs.workShopcount > cs.shopcount || cs.stationClass <= 0) 
+    in >> cs.id;
+    in.ignore(1000, '\n');
+    getline(in >> ws, cs.name);
+    in >> cs.shopcount >> cs.workShopcount >> cs.stationClass;
+    if (in.fail()
+        || cs.id <= 0
+        || cs.name.empty()
+        || cs.shopcount <= 0
+        || cs.workShopcount < 0 || cs.workShopcount > cs.shopcount
+        || cs.stationClass <= 0) {
+        cout << "No read";
+        in.setstate(ios::failbit);
+    }
+      
+return in;
+}
 
-        return in;
-        }
+    
+

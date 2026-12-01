@@ -57,10 +57,14 @@ ifstream& operator>>(ifstream& in, Pipe& pipe) {
         in.ignore(1000, '\n');
         getline(in >> ws, pipe.name);
         in >> pipe.len >> pipe.diametr >> pipe.remont;
-        if (in.fail() || pipe.id <= 0 || pipe.name.empty() ||pipe.len <= 0 || pipe.diametr <= 0) {
-            
-        return in;
-        }
-    }
+        if (in.fail() 
+            || pipe.id <= 0 
+            || pipe.name.empty() 
+            || pipe.len <= 0 
+            || pipe.diametr <= 0)
+            cout << "No read";
+            in.setstate(ios::failbit);
+return in;
+}
 
    
