@@ -13,7 +13,6 @@ private:
 
 public:
     CS();
-    void read();
     void edit();
     double unusedPercent() const;
 
@@ -23,4 +22,5 @@ public:
     friend std::ostream& operator<<(std::ostream& out, const CS& cs);
     friend std::ofstream& operator<<(std::ofstream& out, const CS& cs);
     friend std::ifstream& operator>>(std::ifstream& in, CS& cs);
+    friend std::istream& operator>>(std::istream& in, CS& cs);
 };

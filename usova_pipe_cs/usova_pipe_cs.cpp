@@ -13,7 +13,7 @@ using namespace std;
 template <typename T>
 void addItem(unordered_map<int, T>& items) {
     T item;
-    item.read();
+    cin >> item;
     items.emplace(item.getId(), item);
     cout << "Added, id = " << item.getId() << endl << endl;
 }

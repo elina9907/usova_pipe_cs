@@ -7,15 +7,8 @@ CS::CS() : id(getNextId()), shopcount(0),
 workShopcount(0), stationClass(0) {
 }
 
-void CS::read() {
-    name = readLine("Enter the CS name: ");
-    shopcount = readInt("Enter the number of shops: ", 1, 1000000);
-    workShopcount = readInt("Enter the number of shops in operation: ",0, shopcount);
-    stationClass = readInt("Enter the station class: ", 1, 1000000);
-}
-
 void CS::edit() {
-    cout << "Shops in operation: "<< workShopcount << " of " << shopcount << endl;
+    cout << "Shops in operation: " << workShopcount << " of " << shopcount << endl;
     int choice = readInt("Enter 1 - start a shop, 0 - stop a shop: ", 0, 1);
     if (choice == 1 && workShopcount < shopcount) {
         workShopcount++;
@@ -61,16 +54,20 @@ ofstream& operator<<(ofstream& out, const CS& cs) {
     return out;
 }
 
-ifstream& operator>>(ifstream& in, CS& cs) {
-    in >> cs.id;
-    in.ignore(1000, '\n');
-    getline(in, cs.name);
-    in >> cs.shopcount >> cs.workShopcount >> cs.stationClass;
-    if (in.fail() || cs.id <= 0 || cs.name.empty() ||
-        cs.shopcount <= 0 || cs.workShopcount < 0 ||
-        cs.workShopcount > cs.shopcount || cs.stationClass <= 0) {
-        in.setstate(ios::failbit);
-    }
-
+istream& operator>>(istream& in, CS& cs) {
+    cs.name = readLine("Enter the CS name: ");
+    cs.shopcount = readInt("Enter the number of shops: ", 1, 1000000);
+    cs.workShopcount = readInt("Enter the number of shops in operation: ", 0, cs.shopcount);
+    cs.stationClass = readInt("Enter the station class: ", 1, 1000000);
     return in;
 }
+
+ifstream& operator>>(ifstream& in, CS& cs) {
+        in >> cs.id;
+        in.ignore(1000, '\n');
+        getline(in >> ws, cs.name);
+        in >> cs.shopcount >> cs.workShopcount >> cs.stationClass;
+        if (in.fail() || cs.id <= 0 || cs.name.empty() || cs.shopcount <= 0 || cs.workShopcount < 0 || cs.workShopcount > cs.shopcount || cs.stationClass <= 0) 
+
+        return in;
+        }

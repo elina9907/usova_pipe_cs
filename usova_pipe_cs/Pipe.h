@@ -13,7 +13,6 @@ private:
 
 public:
     Pipe();
-    void read();
     void edit();
 
     int getId() const;
@@ -24,4 +23,5 @@ public:
     friend std::ostream& operator<<(std::ostream& out, const Pipe& pipe);
     friend std::ofstream& operator<<(std::ofstream& out, const Pipe& pipe);
     friend std::ifstream& operator>>(std::ifstream& in, Pipe& pipe);
+    friend std::istream& operator>>(std::istream& in, Pipe& pipe);
 };
