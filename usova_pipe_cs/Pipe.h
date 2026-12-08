@@ -1,4 +1,3 @@
-#pragma once
 #include <fstream>
 #include <iostream>
 #include <string>
@@ -11,14 +10,26 @@ private:
     double len;
     int diametr;
     bool remont;
+    int inId;
+    int outId;
 
 public:
     Pipe();
     void edit();
 
     static void setNextId(int value);
+    static int readDiameter();                
+    static bool diameterAllowed(int d);
 
+    void readWithDiameter(int d);              
     int getId() const;
+    int getDiameter() const;
+    int getInId() const;
+    int getOutId() const;
+    bool isFree() const;
+    void connect(int in, int out);
+    void disconnect();
+
     bool nameContains(const std::string& part) const;
     bool isRemont() const;
     void setRemont(bool value);

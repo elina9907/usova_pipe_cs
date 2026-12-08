@@ -10,8 +10,7 @@ private:
     std::unordered_map<int, CS> stations;
 
     void resetNextId();
-    static bool linksCorrect(const std::unordered_map<int, Pipe>& newPipes,
-        const std::unordered_map<int, CS>& newStations);
+    static bool linksCorrect(const std::unordered_map<int, Pipe>& newPipes,const std::unordered_map<int, CS>& newStations);
 
     std::set<int> filterPipes() const;
     std::set<int> filterCS() const;
