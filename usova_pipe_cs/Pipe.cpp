@@ -3,7 +3,13 @@
 
 using namespace std;
 
-Pipe::Pipe() : id(getNextId()), len(0), diametr(0), remont(false) {
+int Pipe::nextId = 1;
+
+Pipe::Pipe() : id(nextId++), len(0), diametr(0), remont(false) {
+}
+
+void Pipe::setNextId(int value) {
+    nextId = value;
 }
 
 void Pipe::edit() {
@@ -52,19 +58,19 @@ istream& operator>>(istream& in, Pipe& pipe) {
     pipe.remont = false;
     return in;
 }
-ifstream& operator>>(ifstream& in, Pipe& pipe) {
-        in >> pipe.id;
-        in.ignore(1000, '\n');
-        getline(in >> ws, pipe.name);
-        in >> pipe.len >> pipe.diametr >> pipe.remont;
-        if (in.fail() 
-            || pipe.id <= 0 
-            || pipe.name.empty() 
-            || pipe.len <= 0 
-            || pipe.diametr <= 0)
-            cout << "No read";
-            in.setstate(ios::failbit);
-return in;
-}
 
-   
+ifstream& operator>>(ifstream& in, Pipe& pipe) {
+    in >> pipe.id;
+    in.ignore(1000, '\n');
+    getline(in >> ws, pipe.name);
+    in >> pipe.len >> pipe.diametr >> pipe.remont;
+    if (in.fail()
+        || pipe.id <= 0
+        || pipe.name.empty()
+        || pipe.len <= 0
+        || pipe.diametr <= 0) {
+        cout << "No read";
+        in.setstate(ios::failbit);
+    }
+    return in;
+}

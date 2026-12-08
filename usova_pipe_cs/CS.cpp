@@ -3,8 +3,14 @@
 
 using namespace std;
 
-CS::CS() : id(getNextId()), shopcount(0),
+int CS::nextId = 1;
+
+CS::CS() : id(nextId++), shopcount(0),
 workShopcount(0), stationClass(0) {
+}
+
+void CS::setNextId(int value) {
+    nextId = value;
 }
 
 void CS::edit() {
@@ -76,9 +82,5 @@ ifstream& operator>>(ifstream& in, CS& cs) {
         cout << "No read";
         in.setstate(ios::failbit);
     }
-      
-return in;
+    return in;
 }
-
-    
-

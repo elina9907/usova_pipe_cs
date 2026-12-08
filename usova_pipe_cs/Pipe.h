@@ -5,6 +5,7 @@
 
 class Pipe {
 private:
+    static int nextId;
     int id;
     std::string name;
     double len;
@@ -14,6 +15,8 @@ private:
 public:
     Pipe();
     void edit();
+
+    static void setNextId(int value);
 
     int getId() const;
     bool nameContains(const std::string& part) const;

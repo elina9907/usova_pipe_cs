@@ -112,20 +112,23 @@ bool loadItems(ifstream& in, unordered_map<int, T>& items) {
     return true;
 }
 
+// Наибольший id в словаре (0, если он пустой)
+template <typename T>
+int maxId(const unordered_map<int, T>& items) {
+    int result = 0;
+    for (const auto& item : items) {
+        if (item.first > result) {
+            result = item.first;
+        }
+    }
+    return result;
+}
+
+// У труб и станций счётчики id независимы, поэтому настраиваем каждый отдельно
 void resetNextId(const unordered_map<int, Pipe>& pipes,
     const unordered_map<int, CS>& stations) {
-    int maxId = 0;
-    for (const auto& item : pipes) {
-        if (item.first > maxId) {
-            maxId = item.first;
-        }
-    }
-    for (const auto& item : stations) {
-        if (item.first > maxId) {
-            maxId = item.first;
-        }
-    }
-    setNextId(maxId + 1);
+    Pipe::setNextId(maxId(pipes) + 1);
+    CS::setNextId(maxId(stations) + 1);
 }
 
 void printAll(const unordered_map<int, Pipe>& pipes,

@@ -5,6 +5,7 @@
 
 class CS {
 private:
+    static int nextId;  
     int id;
     std::string name;
     int shopcount;
@@ -15,6 +16,8 @@ public:
     CS();
     void edit();
     double unusedPercent() const;
+
+    static void setNextId(int value);
 
     int getId() const;
     bool nameContains(const std::string& part) const;

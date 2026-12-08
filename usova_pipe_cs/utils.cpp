@@ -1,4 +1,5 @@
 #include "utils.h"
+#include <cstdio>
 #include <cstdlib>
 #include <fstream>
 #include <io.h>
@@ -14,26 +15,13 @@ void logAction(const string& text) {
     logfile << text << endl;
 }
 
-int& nextId() {
-    static int value = 1;
-    return value;
-}
-
-int getNextId() {
-    return nextId()++;
-}
-
-void setNextId(int value) {
-    nextId() = value;
-}
-
 string readLine(const string& text) {
     while (true) {
         string line;
         cout << text;
         getline(cin >> ws, line);
         if (inputRedirected) {
-            cout << line << endl;   
+            cout << line << endl;
         }
         logAction(line);
 
