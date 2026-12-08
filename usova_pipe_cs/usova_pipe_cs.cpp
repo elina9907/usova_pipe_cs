@@ -26,7 +26,6 @@ void printMenu() {
 
 int main() {
     GTS gts;
-
     while (true) {
         printMenu();
 
