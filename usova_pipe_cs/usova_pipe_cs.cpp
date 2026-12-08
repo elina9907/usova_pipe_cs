@@ -2,7 +2,7 @@
 #include "GTS.h"
 #include "utils.h"
 
-
+using namespace std;
 
 void printMenu() {
     cout << "Menu" << endl;
@@ -18,63 +18,77 @@ void printMenu() {
     cout << "10. Batch edit pipes" << endl;
     cout << "11. Save" << endl;
     cout << "12. Load" << endl;
+    cout << "13. Connect CS with a pipe" << endl;
+    cout << "14. Disconnect a pipe" << endl;
+    cout << "15. Topological sort" << endl;
     cout << "0. Exit" << endl;
 }
 
 int main() {
-    unordered_map<int, Pipe> pipes;
-    unordered_map<int, CS> stations;
+    GTS gts;
 
     while (true) {
         printMenu();
 
-        switch (readInt("Choose one: ", 0, 12)) {
+        switch (readInt("Choose one: ", 0, 15)) {
         case 1:
-            addItem(pipes);
+            gts.addPipe();
             break;
 
         case 2:
-            addItem(stations);
+            gts.addCS();
             break;
 
         case 3:
-            printAll(pipes, stations);
+            gts.printAll();
             break;
 
         case 4:
-            editItem(pipes);
+            gts.editPipe();
             break;
 
         case 5:
-            editItem(stations);
+            gts.editCS();
             break;
 
         case 6:
-            deleteItem(pipes);
+            gts.deletePipe();
             break;
 
         case 7:
-            deleteItem(stations);
+            gts.deleteCS();
             break;
 
         case 8:
-            printFound(pipes, filterPipes(pipes));
+            gts.searchPipes();
             break;
 
         case 9:
-            printFound(stations, filterCS(stations));
+            gts.searchCS();
             break;
 
         case 10:
-            batchEditPipes(pipes);
+            gts.batchEditPipes();
             break;
 
         case 11:
-            save(pipes, stations);
+            gts.save();
             break;
 
         case 12:
-            load(pipes, stations);
+            gts.load();
+            break;
+
+        case 13:
+            gts.connect();
+            break;
+
+        case 14:
+            gts.disconnect();
+            break;
+
+        case 15:
+            gts.printTopologicalSort();
             break;
 
         case 0:
