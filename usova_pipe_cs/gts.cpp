@@ -59,8 +59,7 @@ bool checkCSByName(const CS& cs, string param) {
     return cs.nameContains(param);
 }
 bool checkCSByUnused(const CS& cs, pair<int, int> param) {
-    return cs.unusedPercent() >= param.first &&
-        cs.unusedPercent() <= param.second;
+    return cs.unusedPercent() >= param.first && cs.unusedPercent() <= param.second;
 }
 
 template <typename Item, typename P>
@@ -127,8 +126,23 @@ set<int> selectIds(const set<int>& found) {
     }
     return chosen;
 }
+vector<int> pipesOfCS(const unordered_map<int, Pipe>& pipes, int csId) {
+    vector<int> result;
+    for (const auto& item : pipes) {
+        if (item.second.getInId() == csId || item.second.getOutId() == csId) {
+            result.push_back(item.first);
+        }
+    }
+    return result;
+}
 
-void GTS::resetNextId() {
+void printIds(const vector<int>& ids) {
+    for (int id : ids) {
+        cout << " " << id;
+    }
+    cout << endl;
+}
+void GTS::resetNextId() { 
     Pipe::setNextId(maxId(pipes) + 1);
     CS::setNextId(maxId(stations) + 1);
 }
@@ -136,8 +150,7 @@ bool GTS::linksCorrect(const unordered_map<int, Pipe>& newPipes,
     const unordered_map<int, CS>& newStations) {
     for (const auto& item : newPipes) {
         const Pipe& p = item.second;
-        if (!p.isFree() &&
-            (!newStations.contains(p.getInId()) || !newStations.contains(p.getOutId()))) {
+        if (!p.isFree() && (!newStations.contains(p.getInId()) || !newStations.contains(p.getOutId()))) {
             return false;
         }
     }
@@ -188,11 +201,21 @@ void GTS::editPipe() {
 void GTS::editCS() {
     editItem(stations);
 }
+
 void GTS::deletePipe() {
     int id = readInt("Enter the id to delete: ", 1, 1000000);
-    if (!pipes.contains(id)) {
+    auto it = pipes.find(id);
+    if (it == pipes.end()) {
         cout << "No object with this id" << endl << endl;
         return;
+    }
+    if (!it->second.isFree()) {
+        cout << "Gas flows through this pipe: CS " << it->second.getInId()
+            << " -> CS " << it->second.getOutId() << endl;
+        if (readInt("Enter 1 - disconnect and delete, 0 - cancel: ", 0, 1) == 0) {
+            cout << "Cancelled" << endl << endl;
+            return;
+        }
     }
     removePipe(id);
     cout << "Deleted" << endl << endl;
@@ -200,18 +223,25 @@ void GTS::deletePipe() {
 
 void GTS::deleteCS() {
     int id = readInt("Enter the id to delete: ", 1, 1000000);
-    if (stations.erase(id) == 0) {
+    if (!stations.contains(id)) {
         cout << "No object with this id" << endl << endl;
         return;
     }
-    for (auto& item : pipes) {
-        if (item.second.getInId() == id || item.second.getOutId() == id) {
-            item.second.disconnect();
+    vector<int> linked = pipesOfCS(pipes, id);
+    if (!linked.empty()) {
+        cout << "Gas flows through the pipes connected to this CS, ids:";
+        printIds(linked);
+        if (readInt("Enter 1 - disconnect these pipes and delete the CS, 0 - cancel: ", 0, 1) == 0) {
+            cout << "Cancelled" << endl << endl;
+            return;
+        }
+        for (int pipeId : linked) {
+            pipes.at(pipeId).disconnect();
         }
     }
+    stations.erase(id);
     cout << "Deleted" << endl << endl;
 }
-
 void GTS::searchPipes() const {
     printFound(pipes, filterPipes());
 }
@@ -327,16 +357,18 @@ void GTS::disconnect() {
 bool GTS::topologicalSort(vector<int>& order) const {
     unordered_map<int, vector<int>> graph;
     unordered_map<int, int> inDegree;
+    for (const auto& item : stations) {
+        inDegree[item.first] = 0;
+    }
     for (const auto& item : pipes) {
         const Pipe& p = item.second;
         if (!p.isFree()) {
             graph[p.getInId()].push_back(p.getOutId());
             inDegree[p.getOutId()]++;
-            inDegree.emplace(p.getInId(), 0);
         }
     }
 
-    set<int> ready;                          
+    set<int> ready;
     for (const auto& item : inDegree) {
         if (item.second == 0) {
             ready.insert(item.first);
@@ -359,18 +391,16 @@ bool GTS::topologicalSort(vector<int>& order) const {
 }
 
 void GTS::printTopologicalSort() const {
+    if (stations.empty()) {
+        cout << "There are no CS yet" << endl << endl;
+        return;
+    }
     vector<int> order;
     if (!topologicalSort(order)) {
         cout << "The network has a cycle, topological sort is impossible" << endl << endl;
         return;
     }
-    if (order.empty()) {
-        cout << "The network is empty" << endl << endl;
-        return;
-    }
     cout << "Topological order of CS:";
-    for (int id : order) {
-        cout << " " << id;
-    }
-    cout << endl << endl;
+    printIds(order);
+    cout << endl;
 }
